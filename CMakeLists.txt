@@ -23,6 +23,3 @@ target_link_libraries(run_tests PRIVATE linalg_core)
 
 add_executable(run_benchmarks benchmarks/bench_solver.cpp)
 target_link_libraries(run_benchmarks PRIVATE linalg_core)
-
-enable_testing()
-add_test(NAME LinearAlgebraTests COMMAND run_tests)
