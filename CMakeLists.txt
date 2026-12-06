@@ -13,9 +13,9 @@ add_library(linalg_core STATIC
 target_include_directories(linalg_core PUBLIC include)
 
 if(MSVC)
-    target_compile_options(linalg_core PRIVATE /W4 /O2)
+    target_compile_options(linalg_core PRIVATE /W4 $<$<CONFIG:Release>:/O2>)
 else()
-    target_compile_options(linalg_core PRIVATE -Wall -Wextra -Wpedantic -O3)
+    target_compile_options(linalg_core PRIVATE -Wall -Wextra -Wpedantic $<$<CONFIG:Release>:-O3>)
 endif()
 
 add_executable(run_tests tests/test_linalg.cpp)
